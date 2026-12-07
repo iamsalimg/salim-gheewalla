@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Render public Substack RSS into crawlable HTML. No browser proxy or API key."""
+import subprocess
 import argparse,datetime,email.utils,html,json,re,time,urllib.request,urllib.parse,xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
@@ -51,8 +52,8 @@ if __name__=='__main__':
  else:
   for attempt in range(3):
    try:
-    req=urllib.request.Request(FEED,headers={'User-Agent':'SalimGheewallaWebsite/1.0 (+https://gheewalla.org)','Accept':'application/rss+xml,application/xml,text/xml'})
-    with urllib.request.urlopen(req,timeout=30) as response:raw=response.read(4000000)
+    raw=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-time','30',FEED],check=True,capture_output=True).stdout
+    if len(raw)>4000000:raise ValueError('RSS response exceeded size limit')
     break
    except Exception:
     if attempt==2:raise
