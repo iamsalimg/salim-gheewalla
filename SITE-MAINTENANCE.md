@@ -4,7 +4,7 @@ Home is a curated introduction with utilITise first. About retains career histor
 
 ## Substack
 
-The Refresh Substack articles GitHub Actions workflow checks https://selfhealingit.substack.com/feed at minutes 17 and 47 each hour. GitHub may delay scheduled runs. It can also be run manually from Actions.
+The Refresh Substack articles GitHub Actions workflow checks https://selfhealingit.substack.com/feed once a week on Friday at 21:00 UTC (3 p.m. Central Standard Time / 4 p.m. Central Daylight Time). GitHub may delay scheduled runs. It can also be run manually from Actions. Code pushes do not trigger an additional feed refresh.
 
 The script updates the marked article regions in index.html and ideas.html, plus substack.json. It validates and escapes feed content and keeps the last successful snapshot when the feed fails. Keep the SUBSTACK:START and SUBSTACK:END comments intact. New articles are linked to Substack rather than republished in full.
 

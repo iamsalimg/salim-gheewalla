@@ -1,13 +1,9 @@
 name: Refresh Substack articles
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    # Friday afternoon: 3 p.m. CST / 4 p.m. CDT.
+    - cron: '0 21 * * 5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/sync_substack.py'
-      - '.github/workflows/substack-feed.yml'
 permissions:
   contents: write
   pages: write
