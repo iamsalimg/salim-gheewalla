@@ -1,0 +1,65 @@
+.annual-title{background:#000}
+.annual-title picture{display:block;max-width:1280px;margin:auto}
+.annual-title img{aspect-ratio:3/1;object-fit:contain}
+.annual-title h1{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+.letter{width:min(88%,735px);margin:auto;color:#e6e7e0;font:400 clamp(19px,1.58vw,21px)/1.72 Georgia,serif}
+.letter .meta,.letter .return{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6em 1.5em;padding:21px 0;font:500 14px/1.5 'DM Sans',sans-serif;color:var(--muted)}
+.letter .meta{border-bottom:1px solid var(--line);margin-bottom:2.2em}
+.letter .return{border-top:1px solid var(--line);margin:3.8em 0}
+.letter p{margin:0 0 1.02em}
+.letter a{color:#afcdb6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#64826c}
+.letter a:hover,.letter a:focus{color:#fff;text-decoration-color:currentColor}
+.letter em{font:italic 1em Georgia,serif;letter-spacing:normal;color:inherit}
+.letter .opening::first-letter{font-size:3.5em;float:left;color:var(--green);margin:.07em .11em 0 0;line-height:.78}
+.letter strong{color:var(--ink)}
+.letter section{margin:3.4em 0 0}
+.letter h2{font:500 clamp(39px,4.8vw,59px)/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.035em;color:#f9f5eb;margin:0 0 .6em;text-wrap:balance}
+.letter h2::before{content:"";display:block;width:50px;height:3px;margin-bottom:24px;background:#b93029}
+.letter .emphasis{font-weight:bold;color:#faf6ec}
+.letter .pull,.letter .closing{font:italic 500 clamp(30px,3.15vw,41px)/1.17 'Cormorant Garamond',Georgia,serif;letter-spacing:-.018em;margin:1em 0;text-wrap:pretty;color:#bad4bc}
+.letter .signoff{font:italic 500 32px/1.2 'Cormorant Garamond',Georgia,serif;color:#faf6ec}
+.letter .indicators,.letter .chatbots{margin:1.9em 0;padding:1.25em 0;border-block:1px solid var(--line);font-family:'DM Sans',sans-serif}
+.letter .indicators{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.letter .indicators a{text-decoration:none;color:var(--ink);font-size:16px;line-height:1.45}
+.letter .indicators a:hover span{text-decoration:underline}
+.letter .indicators strong{display:block;font:500 clamp(36px,4.5vw,54px)/1 Georgia,serif;color:#b5d1b9;margin-bottom:.18em;letter-spacing:-.035em}
+.letter .indicators small{display:block;color:var(--muted);font-size:13px}
+.letter .chatbots figcaption{font-size:17px;line-height:1.4}
+.letter .bars{display:flex;margin:.9em 0 .65em;height:18px}
+.letter .bars i{background:#a9ccaf}
+.letter .bars i:nth-child(2){background:#dfc9a2}
+.letter .bars i:nth-child(3){background:#85949d}
+.letter .key{display:flex;gap:.5em 1.8em;flex-wrap:wrap;font-size:15px}
+.letter .key b{color:#a9ccaf}
+.letter .key span:nth-child(2) b{color:#dfc9a2}
+.letter .key span:nth-child(3) b{color:#a6b7c3}
+.letter .forecasts{margin:1.6em 0;padding:0;list-style:none;counter-reset:forecast}
+.letter .forecasts li{counter-increment:forecast;border-top:1px solid var(--line);padding:1.1em 0 1.1em 2.7em;position:relative}
+.letter .forecasts li:last-child{border-bottom:1px solid var(--line)}
+.letter .forecasts li::before{content:counter(forecast,decimal-leading-zero);position:absolute;left:0;top:.85em;font:500 1.4em/1.24 Georgia,serif;color:var(--green)}
+@media(max-width:650px){
+.annual-title img{aspect-ratio:3/2}
+.letter .meta,.letter .return{font-size:13px}
+.letter .indicators{gap:.6em}
+.letter .indicators a{font-size:14px}
+.letter .indicators small{font-size:12px}
+.letter .indicators strong{font-size:32px}
+.letter .key{gap:.5em 1em;font-size:14px}
+.letter section{margin-top:2.65em}
+}
+@media(max-width:440px){
+.letter .indicators{grid-template-columns:1fr}
+.letter .indicators a{display:grid;grid-template-columns:5.2rem auto}
+.letter .indicators strong{grid-row:1/3;margin:0}
+}
+@media print{
+body.refreshed,.annual-title{background:white;color:#111}
+.site-header,.site-footer,.skip,.annual-title picture,.letter .return,.letter .meta a{display:none}
+.annual-title h1{clip-path:none;position:static;white-space:normal;width:auto;height:auto;overflow:visible;font:30pt Georgia,serif}
+.letter{width:100%;font-size:12pt}
+.letter,.letter *{color:#111!important}
+.letter h2{font-size:24pt;break-after:avoid}
+.letter .pull,.letter .closing{font-size:17pt}
+.letter .indicators,.letter .chatbots,.letter li{break-inside:avoid}
+.letter section{margin:1.7em 0 0}
+}
