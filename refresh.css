@@ -7,3 +7,19 @@
 @media(max-width:380px){.page-lead h1{font-size:36px}.hero-intro h1{font-size:58px}.hero-actions{flex-wrap:wrap}}
 
 @media(max-width:700px){.refreshed .conversation-head{flex-direction:column;align-items:flex-start;gap:22px}.refreshed .conversation-controls{flex-wrap:wrap;max-width:100%}.refreshed .conversation-head h2{min-width:0}}
+
+/* The annual letter sits outside the automatically updated Substack feed. */
+.home-page .annual-feature{background:#101b14;border-bottom:1px solid var(--line)}
+.annual-feature .annual-link{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(42px,6vw,90px);padding-block:clamp(2.2rem,4vw,3.9rem)}
+.annual-feature .eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;font-size:.8125rem}
+.annual-feature .eyebrow::before{content:"";width:2.8rem;height:3px;background:#b93029}
+.annual-feature h2{font:500 clamp(2.65rem,4.1vw,3.875rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.037em;color:#faf6ec}
+.annual-feature h2 em{display:block;font-weight:500}
+.annual-feature .annual-excerpt p{color:#dbe4dc;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.55;max-width:50ch;text-wrap:pretty}
+.annual-feature .text-link{margin-top:1rem;font-weight:500;font-size:1rem;padding-bottom:.2rem}
+.annual-link:is(:hover,:focus-visible) .text-link{color:#bcdfc3;border-color:currentColor}
+.annual-link:focus-visible{outline-offset:-2px}
+@media(max-width:760px){
+ .annual-feature .annual-link{grid-template-columns:1fr;gap:1.35rem}
+ .annual-feature h2{font-size:clamp(2.2rem,9vw,3.25rem)}
+}

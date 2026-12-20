@@ -6,7 +6,17 @@
 .letter .meta,.letter .return{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6em 1.5em;padding:21px 0;font:500 14px/1.5 'DM Sans',sans-serif;color:var(--muted)}
 .letter .meta{border-bottom:1px solid var(--line);margin-bottom:2.2em}
 .letter .return{border-top:1px solid var(--line);margin:3.8em 0}
-.letter p{margin:0 0 1.02em}
+.letter p{margin:0 0 1.02em;color:inherit}
+.letter h3{font:500 clamp(30px,3.3vw,42px)/1.12 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:1.6em 0 .65em;color:#faf6ec;text-wrap:balance}
+.letter h3+.indicators{margin-top:1.1em}
+.letter .jacket{margin:1.4em 0}
+.letter .jacket img{aspect-ratio:4.25/1;object-fit:cover;object-position:50% 61%}
+.letter .jacket figcaption{margin-top:.6em;color:var(--muted);text-align:right;font:400 .8125rem/1.4 'DM Sans',sans-serif}
+.letter .aside-note{color:var(--muted)}
+.letter .closing strong{color:inherit;font-weight:500}
+.letter .signoff img{max-width:224px;filter:brightness(0) invert(.96) sepia(.12)}
+@media(max-width:650px){.letter .jacket img{aspect-ratio:3/1}}
+@media print{.letter .signoff img{filter:none}.letter h3{break-after:avoid}}
 .letter a{color:#afcdb6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#64826c}
 .letter a:hover,.letter a:focus{color:#fff;text-decoration-color:currentColor}
 .letter em{font:italic 1em Georgia,serif;letter-spacing:normal;color:inherit}
