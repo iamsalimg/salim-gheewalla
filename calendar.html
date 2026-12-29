@@ -54,8 +54,11 @@ if(modal.showModal)document.querySelectorAll('main a').forEach(link=>link.addEve
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  const url=new URL(link.href);
- modal.querySelector('a').href=link.href;
- url.search=new URLSearchParams({embed_domain:location.hostname,embed_type:'Inline',background_color:'101611',text_color:'f1f1ea',primary_color:'96b49e'});
+ const theme={background_color:'101611',text_color:'f1f1ea',primary_color:'96b49e'};
+ url.search=new URLSearchParams(theme);
+ if(window.matchMedia('(max-width: 767px)').matches){location.assign(url.href);return;}
+ modal.querySelector('a').href=url.href;
+ url.search=new URLSearchParams({embed_domain:location.hostname,embed_type:'Inline',...theme});
  frame.src=url.href;modal.showModal();
 }));
 modal.querySelector('button').onclick=()=>modal.close();
